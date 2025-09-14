@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IIS MENDEL - Insegnamento italiano L2 · Progetto PNRR "Una scuola per ciascuno" (SUPER)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<style>
+  :root{ 
+    --bg:#0a1628;
+    --panel:#0f1d2e;
+    --panel-hover:#132239;
+    --muted:#7aa4ff;
+    --accent:#32c48d;
+    --accent-2:#6fd6ff;
+    --text:#f0f4ff;
+    --text-dim:#c2cff1;
+    --chip:#172638;
+    --chip-hover:#1e2f47;
+    --danger:#ff6b6b;
+    --ok:#2dd4bf;
+    --warning:#fbbf24;
+    --shadow: 0 20px 40px rgba(0,0,0,.3);
+    --shadow-lg: 0 25px 50px rgba(0,0,0,.4);
+    --border: rgba(255,255,255,.1);
+    --gradient-1: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --gradient-2: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --gradient-3: linear-gradient(135deg, #ec4899, #f97316);
+  }
+  
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #0d2233 0%, #0a1628 70%);
+    color: var(--text);
+    font-family: Nunito, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-weight: 400;
+    transition: all 0.3s ease;
+  }
+
+  /* Improved header with better glassmorphism */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 22, 40, 0.85);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .brand {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .brand h1 {
+    font-size: 1.3rem;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .brand small {
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+  
+  .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: var(--gradient-1);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: #0a1628;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+  }
+  
+  .logo:hover {
+    transform: scale(1.05) rotate(5deg);
+  }
+  
+  /* Enhanced tabs with animations */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+  }
+  
+  .tab {
+    padding: 12px 18px;
+    border-radius: 25px;
+    background: var(--chip);
+    color: var(--text);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .tab:hover {
+    background: var(--chip-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+  }
+  
+  .tab[aria-selected="true"] {
+    background: var(--gradient-1);
+    color: #0a1628;
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+  
+  .tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .tab:hover::before {
+    left: 100%;
+  }
+  
+  main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 20px 100px;
+  }
+  
+  /* Enhanced cards with better shadows and animations */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .card:hover {
+    background: var(--panel-hover);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .card:hover::before {
+    opacity: 1;
+  }
+  
+  .card h3 {
+    margin: 0 0 15px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .card h3 i {
+    color: var(--accent);
+    font-size: 1.1em;
+  }
+  
+  /* Enhanced buttons with better gradients */
+  .btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  
+  .btn.primary {
+    background: var(--gradient-1);
+    color: #0a1628;
+    box-shadow: 0 8px 20px rgba(50, 196, 141, 0.3);
+  }
+  
+  .btn.primary:hover {
+    box-shadow: 0 12px 30px rgba(50, 196, 141, 0.4);
+  }
+  
+  .btn.secondary {
+    background: var(--gradient-2);
+    color: white;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  }
+  
+  .btn.secondary:hover {
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+  }
+  
+  .btn.ghost {
+    background: var(--chip);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  
+  .btn.ghost:hover {
+    background: var(--chip-hover);
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+  }
+  
+  /* Enhanced tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 15px;
+    text-align: left;
+    transition: background-color 0.2s ease;
+  }
+  
+  th {
+    color: var(--text);
+    font-weight: 700;
+    background: var(--chip);
+    position: sticky;
+    top: 0;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+  
+  tr:hover td {
+    background: var(--panel-hover);
+  }
+  
+  td .ar {
+    font-family: "Noto Sans Arabic", system-ui, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  
+  .tr {
+    color: var(--muted);
+    font-style: italic;
+  }
+  
+  /* Enhanced search boxes */
+  .search {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+  }
+  
+  .search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(50, 196, 141, 0.1);
+  }
+  
+  .search input {
+    flex: 1;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  .search input::placeholder {
+    color: var(--text-dim);
+  }
+  
+  /* Enhanced toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 15px 0;
+  }
+  
+  .pill {
+    border-radius: 20px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    background: var(--chip);
+    color: var(--text);
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .pill:hover, .pill:focus {
+    background: var(--chip-hover);
+    border-color: var(--accent);
+  }
+  
+  /* Enhanced modals */
+  dialog {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 24px;
+    max-width: 900px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(12px);
+  }
+  
+  /* Enhanced form elements */
+  textarea {
+    width: 100%;
+    min-height: 200px;
+    background: var(--chip);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    font-family: inherit;
+    resize: vertical;
+    transition: all 0.3s ease;
+  }
+  
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(50, 196, 141, 0.1);
+  }
+  
+  select, option {
+    background: var(--chip);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 12px;
+    font-weight: 500;
+  }
+  
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(50, 196, 141, 0.1);
+  }
+  
+  /* Accessibility improvements */
+  body.zoom-110 { font-size: 110%; }
+  body.zoom-125 { font-size: 125%; }
+  body.zoom-150 { font-size: 150%; }
+  body.high-contrast { 
+    background: #000 !important;
+    color: #fff !important;
+  }
+  body.high-contrast .card, 
+  body.high-contrast header, 
+  body.high-contrast footer { 
+    background: #111 !important;
+    border-color: #fff !important;
+  }
+  
+  /* Enhanced footer */
+  footer {
+    color: var(--text-dim);
+    opacity: 0.9;
+    margin: 50px auto 30px;
+    max-width: 1200px;
+    padding: 0 20px;
+    text-align: center;
+    font-weight: 500;
+  }
+  
+  /* Flash cards enhancements */
+  #flashBox {
+    background: var(--gradient-2);
+    border: none;
+    color: white;
+    min-height: 180px;
+    text-align: center;
+  }
+  
+  /* Animation classes */
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
+  /* Enhanced two-column layout */
+  .two-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  @media(min-width: 980px) {
+    .two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  /* Status indicators */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .status-badge.success {
+    background: rgba(45, 212, 191, 0.2);
+    color: var(--ok);
+    border: 1px solid var(--ok);
+  }
+  
+  .status-badge.warning {
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--warning);
+    border: 1px solid var(--warning);
+  }
+  
+  .status-badge.error {
+    background: rgba(255, 107, 107, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+  }
+  
+  /* Loading spinner */
+  .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Video embed improvements */
+  .video-container {
+    aspect-ratio: 16/9;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+  
+  .video-container:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  
+  /* Progress indicators */
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--chip);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: var(--gradient-1);
+    transition: width 0.3s ease;
+  }
+
+  /* Responsive improvements */
+  @media (max-width: 768px) {
+    .wrap { padding: 15px; }
+    main { padding: 0 15px 80px; }
+    .card { padding: 20px; }
+    .btn { padding: 8px 12px; font-size: 0.85rem; }
+    .tabs { gap: 8px; }
+    .tab { padding: 10px 14px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo">🇮🇹</div>
+        <div>
+          <h1><i class="fas fa-graduation-cap"></i> IIS MENDEL - Insegnamento italiano L2 · Progetto PNRR "Una scuola per ciascuno"</h1>
+          <small><i class="fas fa-desktop"></i> Versione SUPER per PC/proiettore · frasi, vocaboli, dialoghi, video, quiz</small>
+        </div>
+      </div>
+      
+      <div class="tabs" role="tablist" aria-label="Sezioni">
+        <button class="tab" role="tab" aria-selected="true" data-tab="frasi">
+          <i class="fas fa-comments"></i> Frasi
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="vocabolario">
+          <i class="fas fa-book"></i> Vocabolario
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="dialoghi">
+          <i class="fas fa-user-friends"></i> Dialoghi
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="scrittura">
+          <i class="fas fa-pen"></i> Scrittura
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="video">
+          <i class="fas fa-play-circle"></i> Video
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="film">
+          <i class="fas fa-film"></i> Film & Serie
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="esercizi">
+          <i class="fas fa-puzzle-piece"></i> Esercizi
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="strumenti">
+          <i class="fas fa-tools"></i> Strumenti
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="voce">
+          <i class="fas fa-microphone"></i> Voce
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="importa">
+          <i class="fas fa-upload"></i> Importa
+        </button>
+      </div>
+      
+      <div class="toolbar">
+        <button class="btn ghost" onclick="setZoom('110')">
+          <i class="fas fa-search-plus"></i> 110%
+        </button>
+        <button class="btn ghost" onclick="resetApp()">
+          <i class="fas fa-sync-alt"></i> Ripristina
+        </button>
+        <button class="btn ghost" onclick="setZoom('125')">
+          <i class="fas fa-search-plus"></i> 125%
+        </button>
+        <button class="btn ghost" onclick="setZoom('150')">
+          <i class="fas fa-search-plus"></i> 150%
+        </button>
+        <button class="btn ghost" onclick="toggleContrast()">
+          <i class="fas fa-adjust"></i> Contrasto
+        </button>
+      </div>
+      
+      <div class="toolbar" aria-label="Impostazioni voce">
+        <label for="selVoiceIT" style="color: var(--text-dim); margin-right: 8px;">
+          <i class="fas fa-flag"></i> Voce IT
+        </label>
+        <select id="selVoiceIT" class="pill" style="min-width: 220px;"></select>
+        
+        <label for="selVoiceAR" style="color: var(--text-dim); margin: 0 8px 0 15px;">
+          <i class="fas fa-flag"></i> Voce AR
+        </label>
+        <select id="selVoiceAR" class="pill" style="min-width: 220px;"></select>
+        
+        <button class="btn ghost" style="margin-left: 15px;" onclick="testVoices()">
+          <i class="fas fa-volume-up"></i> Prova voci
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- FRASI -->
+    <section id="frasi" role="tabpanel" class="fade-in">
+      <div class="card">
+        <h3><i class="fas fa-comments"></i> Frasi quotidiane (classe, bisogni, socialità)</h3>
+        <div class="toolbar">
+          <div class="search" aria-label="Cerca frase">
+            <i class="fas fa-search" style="color: var(--text-dim);"></i>
+            <input id="qFrasi" type="search" placeholder="Cerca (IT/AR/traslitterazione)…" />
+            <button class="btn ghost" onclick="speakSel('it')">
+              <i class="fas fa-volume-up"></i> IT
+            </button>
+            <button class="btn ghost" onclick="speakSel('ar')">
+              <i class="fas fa-volume-up"></i> AR
+            </button>
+          </div>
+          <select id="catFrasi" class="pill">
+            <option value="">Tutte le categorie</option>
+          </select>
+          <button class="btn ghost" onclick="shuffleFrasi()">
+            <i class="fas fa-random"></i> Mescola
+          </button>
+          <button class="btn primary" onclick="exportCSV('frasi')">
+            <i class="fas fa-download"></i> Esporta CSV
+          </button>
+        </div>
+        <table id="tblFrasi" aria-describedby="helpFrasi">
+          <thead>
+            <tr>
+              <th><i class="fas fa-tag"></i> Categoria</th>
+              <th><i class="fas fa-flag"></i> Italiano</th>
+              <th><i class="fas fa-flag"></i> العربية</th>
+              <th><i class="fas fa-font"></i> Traslitterazione</th>
+              <th><i class="fas fa-plus"></i></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <small id="helpFrasi" style="color: var(--text-dim);">
+          <i class="fas fa-info-circle"></i> Clicca su una riga per aggiungerla alle flashcard. Filtra per categoria o cerca parole chiave.
+        </small>
+      </div>
+    </section>
+
+    <!-- VOCABOLARIO -->
+    <section id="vocabolario" role="tabpanel" hidden>
+      <div class="card">
+        <h3><i class="fas fa-book"></i> Vocabolario tematico</h3>
+        <div class="toolbar">
+          <select id="catVoc" class="pill"></select>
+          <div class="search">
+            <i class="fas fa-search" style="color: var(--text-dim);"></i>
+            <input id="qVoc" placeholder="Cerca…">
+          </div>
+          <button class="btn primary" onclick="exportCSV('voc')">
+            <i class="fas fa-download"></i> Esporta CSV
+          </button>
+        </div>
+        <table id="tblVoc">
+          <thead>
+            <tr>
+              <th><i class="fas fa-tag"></i> Tema</th>
+              <th><i class="fas fa-flag"></i> IT</th>
+              <th><i class="fas fa-flag"></i> AR</th>
+              <th><i class="fas fa-font"></i> TR</th>
+              <th><i class="fas fa-plus"></i></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DIALOGHI -->
+    <section id="dialoghi" role="tabpanel" hidden>
+      <div class="two-cols" id="dlgBox"></div>
+    </section>
+
+    <!-- SCRITTURA -->
+    <section id="scrittura" role="tabpanel" hidden>
+      <div class="two-cols">
+        <div class="card">
+          <h3><i class="fas fa-font"></i> Alfabeto latino (italiano): lettere & suoni</h3>
+          <p style="color: var(--text-dim);">21 lettere base + 5 straniere (J K W X Y). Clicca una riga per ascoltare il nome.</p>
+          <table id="tblAlpha">
+            <thead>
+              <tr>
+                <th>Lettera</th>
+                <th>Nome</th>
+                <th>Esempio</th>
+                <th>Pronuncia</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-language"></i> Digrammi & accenti</h3>
+          <ul style="color: var(--text-dim); line-height: 1.6;">
+            <li><strong>CH / GH</strong> → C/G dure davanti a E/I (<em>chiave</em>, <em>spaghetti</em>).</li>
+            <li><strong>CI / GI</strong> → C/G dolci davanti a A/O/U (<em>ciao</em>, <em>gioco</em>).</li>
+            <li><strong>GLI</strong> → suono /ʎ/ (<em>famiglia</em>), <strong>GN</strong> → /ɲ/ (<em>bagno</em>).</li>
+            <li><strong>SC + I/E</strong> → scia/sce (<em>scienza</em>), <strong>H</strong> muta (<em>ho</em>).</li>
+            <li><strong>Accenti</strong>: à è é ì ò ù — <span id="accBtns"></span></li>
+          </ul>
+          <div class="search">
+            <i class="fas fa-keyboard" style="color: var(--text-dim);"></i>
+            <input id="typePractice" placeholder="Scrivi qui e usa i bottoni accento…">
+            <button class="btn ghost" onclick="clearTypePractice()">
+              <i class="fas fa-eraser"></i> Pulisci
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="two-cols" style="margin-top: 20px;">
+        <div class="card">
+          <h3><i class="fas fa-headphones"></i> Dettato veloce</h3>
+          <p style="color: var(--text-dim);">Ascolta e digita. Poi controlla il risultato.</p>
+          <div class="toolbar">
+            <button class="btn primary" onclick="playDettato()">
+              <i class="fas fa-play"></i> Riproduci
+            </button>
+            <button class="btn secondary" onclick="checkDettato()">
+              <i class="fas fa-check"></i> Controlla
+            </button>
+            <button class="btn ghost" onclick="nextDettato()">
+              <i class="fas fa-forward"></i> Nuovo
+            </button>
+          </div>
+          <div class="search">
+            <i class="fas fa-edit" style="color: var(--text-dim);"></i>
+            <input id="inpDettato" placeholder="Scrivi ciò che senti…">
+          </div>
+          <div id="esitoDettato" style="color: var(--text-dim); margin-top: 10px;"></div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-exchange-alt"></i> Confronto suoni IT ↔ AR</h3>
+          <p style="color: var(--text-dim);">Note bilingui IT/AR per i suoni più difficili.</p>
+          <table id="tblSuoni">
+            <thead>
+              <tr>
+                <th>Suono IT / الصوت</th>
+                <th>Esempio / مثال</th>
+                <th>Presenza in AR / موجودة؟</th>
+                <th>Nota / ملاحظة</th>
+                <th>Ascolta / استمع</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video" role="tabpanel" hidden>
+      <div class="grid">
+        <div class="card">
+          <h3><i class="fas fa-play-circle"></i> Easy Italian · Sottotitoli IT/EN</h3>
+          <p style="color: var(--text-dim);">Usa CC → Auto-translate → Arabic/Italian.</p>
+          <div style="margin-bottom: 15px;">
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/easyitalian">
+              <i class="fas fa-external-link-alt"></i> Apri canale
+            </a>
+          </div>
+          <div class="video-container">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/-TMHzkcCjSw" title="Super Easy Italian" allowfullscreen></iframe>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-graduation-cap"></i> LearnAmo · Grammatica chiara</h3>
+          <div style="margin-bottom: 15px;">
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/LearnAmo">
+              <i class="fas fa-external-link-alt"></i> Apri canale
+            </a>
+          </div>
+          <div class="video-container">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/d6jWRgptwfA" title="Preposizioni" allowfullscreen></iframe>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-comments"></i> Italiano Automatico · Conversation</h3>
+          <div style="margin-bottom: 15px;">
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/channel/UCVAeqd_xqyIE_GWI2qhcnqA">
+              <i class="fas fa-external-link-alt"></i> Apri canale
+            </a>
+          </div>
+          <div class="video-container">
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/9c4p2WMCS7M" title="Italiano Automatico" allowfullscreen></iframe>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-globe"></i> Risorse aggiuntive</h3>
+          <div style="display: grid; gap: 12px;">
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/channel/UCtHyLxZaArwsTb-fJw58Vdg">
+              <i class="fas fa-play"></i> Lezioni di Lingua Araba · IT↔AR
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/watch?v=8I6gMg3zHlw">
+              <i class="fas fa-book-open"></i> Vocabolario IT–AR (bilingue)
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/watch?v=2p0siDSTKJI">
+              <i class="fas fa-user-graduate"></i> Italiano per stranieri A1 (con AR)
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/channel/UCrtn96k4SJHwdIbGjm13hew">
+              <i class="fas fa-microphone"></i> Podcast Italiano
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.youtube.com/channel/UCFfKOr8tOKKhU4SKHZW_8JQ">
+              <i class="fas fa-newspaper"></i> News in Slow Italian
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM & SERIE -->
+    <section id="film" role="tabpanel" hidden>
+      <div class="card">
+        <h3><i class="fas fa-film"></i> Film e serie italiani consigliati</h3>
+        <p style="color: var(--text-dim); margin-bottom: 20px;">
+          <i class="fas fa-info-circle"></i> Controlla sottotitoli IT/AR sulle piattaforme streaming
+        </p>
+        <div class="grid" id="filmGrid"></div>
+      </div>
+    </section>
+
+    <!-- ESERCIZI -->
+    <section id="esercizi" role="tabpanel" hidden>
+      <div class="two-cols">
+        <div class="card">
+          <h3><i class="fas fa-cards-blank"></i> Flashcards</h3>
+          <div class="toolbar">
+            <select class="pill" id="srcFlash">
+              <option value="frasi">Da frasi</option>
+              <option value="voc">Da vocabolario</option>
+            </select>
+            <select class="pill" id="catFlash"></select>
+            <button class="btn ghost" onclick="reloadFlash()">
+              <i class="fas fa-sync-alt"></i> Ricarica
+            </button>
+          </div>
+          
+          <div id="flashBox" style="background: var(--gradient-2); border: none; border-radius: 20px; min-height: 200px; display: grid; place-items: center; color: white; text-align: center;">
+            <div>
+              <div style="color: rgba(255,255,255,0.8); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                <i class="fas fa-flag"></i> Italiano
+              </div>
+              <div id="fc-it" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 20px;">Ciao, come stai?</div>
+              
+              <div style="color: rgba(255,255,255,0.8); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                <i class="fas fa-flag"></i> العربية
+              </div>
+              <div id="fc-ar" class="ar" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 10px;">مرحبًا، كيف حالك؟</div>
+              
+              <div id="fc-tr" class="tr" style="color: rgba(255,255,255,0.7); font-style: italic; margin-bottom: 25px;">Marḥaban, kayfa ḥāluka/ki?</div>
+              
+              <div class="toolbar" style="justify-content: center;">
+                <button class="btn ghost" onclick="ttsSel('it')" style="background: rgba(255,255,255,0.2); color: white;">
+                  <i class="fas fa-volume-up"></i> IT
+                </button>
+                <button class="btn ghost" onclick="ttsSel('ar')" style="background: rgba(255,255,255,0.2); color: white;">
+                  <i class="fas fa-volume-up"></i> AR
+                </button>
+                <button class="btn primary" onclick="nextCard()">
+                  <i class="fas fa-arrow-right"></i> Avanti
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-puzzle-piece"></i> Quiz progressivo</h3>
+          <div class="toolbar">
+            <select class="pill" id="lvlQuiz">
+              <option value="A1">A1 - Principiante</option>
+              <option value="A2">A2 - Elementare</option>
+              <option value="B1">B1 - Intermedio</option>
+            </select>
+            <select class="pill" id="srcQuiz">
+              <option value="frasi">Frasi</option>
+              <option value="voc">Vocabolario</option>
+            </select>
+            <button class="btn primary" onclick="startQuiz()">
+              <i class="fas fa-play"></i> Nuovo quiz
+            </button>
+          </div>
+          <div id="quiz"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUMENTI -->
+    <section id="strumenti" role="tabpanel" hidden>
+      <div class="grid">
+        <div class="card">
+          <h3><i class="fas fa-book"></i> Dizionari IT ↔ AR</h3>
+          <div style="display: grid; gap: 12px;">
+            <a class="btn ghost" target="_blank" href="https://www.wordreference.com/itar">
+              <i class="fas fa-external-link-alt"></i> WordReference IT→AR
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.wordreference.com/arit">
+              <i class="fas fa-external-link-alt"></i> WordReference AR→IT
+            </a>
+            <a class="btn ghost" target="_blank" href="https://glosbe.com/it/ar">
+              <i class="fas fa-external-link-alt"></i> Glosbe IT→AR
+            </a>
+            <a class="btn ghost" target="_blank" href="https://glosbe.com/it/arz">
+              <i class="fas fa-external-link-alt"></i> Glosbe IT→Arabo Egiziano
+            </a>
+            <a class="btn ghost" target="_blank" href="https://context.reverso.net/translation/arabic-italian/">
+              <i class="fas fa-external-link-alt"></i> Reverso Context AR→IT
+            </a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-volume-up"></i> Pronuncia (TTS locale)</h3>
+          <div class="search" style="margin-bottom: 15px;">
+            <i class="fas fa-keyboard" style="color: var(--text-dim);"></i>
+            <input id="sayText" placeholder="Scrivi qui… (IT o AR)" />
+            <button class="btn primary" onclick="ttsInput('it')">
+              <i class="fas fa-volume-up"></i> IT
+            </button>
+            <button class="btn secondary" onclick="ttsInput('ar')">
+              <i class="fas fa-volume-up"></i> AR
+            </button>
+          </div>
+          <small style="color: var(--text-dim);">
+            <i class="fas fa-info-circle"></i> Nota: dipende dalle voci installate sul dispositivo.
+          </small>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-translate"></i> Risorse aggiuntive</h3>
+          <div style="display: grid; gap: 12px;">
+            <a class="btn ghost" target="_blank" href="https://www.treccani.it/vocabolario/">
+              <i class="fas fa-external-link-alt"></i> Vocabolario Treccani
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.italienisch-lernen.com/">
+              <i class="fas fa-external-link-alt"></i> Deutsch-Italienisch Portal
+            </a>
+            <a class="btn ghost" target="_blank" href="https://conjugator.reverso.net/conjugation-italian.html">
+              <i class="fas fa-external-link-alt"></i> Coniugatore verbi italiani
+            </a>
+            <a class="btn ghost" target="_blank" href="https://www.accademiadellacrusca.it/">
+              <i class="fas fa-external-link-alt"></i> Accademia della Crusca
+            </a>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-mobile-alt"></i> App consigliate</h3>
+          <ul style="color: var(--text-dim); line-height: 1.8;">
+            <li><strong>Duolingo</strong> - Corso base italiano per arabofoni</li>
+            <li><strong>Busuu</strong> - Lezioni strutturate con certificazioni</li>
+            <li><strong>Babbel</strong> - Focus sulla conversazione</li>
+            <li><strong>Memrise</strong> - Memorizzazione vocaboli</li>
+            <li><strong>HelloTalk</strong> - Scambi linguistici</li>
+            <li><strong>Speechling</strong> - Miglioramento pronuncia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCE -->
+    <section id="voce" role="tabpanel" hidden>
+      <div class="two-cols">
+        <div class="card">
+          <h3><i class="fas fa-microphone"></i> Dettatura IT/AR nel browser</h3>
+          <p style="color: var(--text-dim);">
+            <i class="fas fa-info-circle"></i> Sperimentale (meglio Chrome). Scegli la lingua, premi <em>Start</em> e parla vicino al microfono.
+          </p>
+          
+          <div class="toolbar">
+            <select class="pill" id="langRec">
+              <option value="it-IT">🇮🇹 Italiano (it-IT)</option>
+              <option value="ar-SA">🇸🇦 Arabo (ar-SA)</option>
+              <option value="ar-EG">🇪🇬 Arabo Egiziano (ar-EG)</option>
+              <option value="ar-AE">🇦🇪 Arabo degli Emirati (ar-AE)</option>
+            </select>
+            <button class="btn primary" onclick="recStart()">
+              <i class="fas fa-microphone"></i> Start
+            </button>
+            <button class="btn ghost" onclick="recStop()">
+              <i class="fas fa-stop"></i> Stop
+            </button>
+          </div>
+          
+          <textarea id="recOut" placeholder="Trascrizione…" style="font-family: 'Nunito', 'Noto Sans Arabic', sans-serif;"></textarea>
+          
+          <div class="toolbar">
+            <button class="btn ghost" onclick="tts('it', document.getElementById('recOut').value)">
+              <i class="fas fa-volume-up"></i> Leggi in IT
+            </button>
+            <button class="btn ghost" onclick="tts('ar', document.getElementById('recOut').value)">
+              <i class="fas fa-volume-up"></i> Leggi in AR
+            </button>
+            <button class="btn ghost" onclick="copyText('recOut')">
+              <i class="fas fa-copy"></i> Copia
+            </button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h3><i class="fas fa-lightbulb"></i> Suggerimenti per la pronuncia</h3>
+          <ul style="color: var(--text-dim); line-height: 1.8;">
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Parla a frasi brevi e chiare.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Correggi a mano nomi propri; usa 🔊 per riascoltare.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Per spelling: scheda <em>Scrittura</em> → alfabeto.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Posiziona il microfono a 15-20cm dalla bocca.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Evita rumori di fondo e parlata troppo veloce.</li>
+            <li><i class="fas fa-check-circle" style="color: var(--ok);"></i> Prova diverse velocità di parlato per migliori risultati.</li>
+          </ul>
+          
+          <div class="status-badge success" style="margin-top: 15px;">
+            <i class="fas fa-check"></i> Browser supportato
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPORTA -->
+    <section id="importa" role="tabpanel" hidden>
+      <div class="card">
+        <h3><i class="fas fa-upload"></i> Importa/aggiungi contenuti</h3>
+        <p style="color: var(--text-dim);">
+          <i class="fas fa-info-circle"></i> Formato frasi: <code>categoria,it,ar,tr</code> — Formato vocabolario: <code>tema,it,ar,tr</code>
+        </p>
+        
+        <div class="toolbar">
+          <button class="btn secondary" onclick="openImport('frasi')">
+            <i class="fas fa-comments"></i> Importa FRASI
+          </button>
+          <button class="btn secondary" onclick="openImport('voc')">
+            <i class="fas fa-book"></i> Importa VOCABOLARIO
+          </button>
+          <button class="btn ghost" onclick="downloadTemplate()">
+            <i class="fas fa-download"></i> Scarica template
+          </button>
+        </div>
+        
+        <div class="toolbar">
+          <input type="file" id="fileImport" accept=".csv,.tsv" class="pill" style="flex: 1;">
+          <button class="btn primary" onclick="importFile()">
+            <i class="fas fa-cloud-upload-alt"></i> Carica file
+          </button>
+        </div>
+        <small style="color: var(--text-dim);">
+          <i class="fas fa-file-csv"></i> Puoi caricare un CSV grande per aggiungere un intero vocabolario.
+        </small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>IIS "G. Mendel"</strong><br>
+    Progetto PNRR — "Per una comunità digitale"</p>
+    <p>© 2025 — Pagina realizzata dal Team Buone Pratiche dell'IIS Mendel</p>
+  </footer>
+
+  <dialog id="dlgImport">
+    <form method="dialog">
+      <h3 id="dlgTitle"><i class="fas fa-upload"></i> Importa</h3>
+      <p style="color: var(--text-dim);">Incolla righe CSV/TSV. Colonne: <span id="fmt"></span></p>
+      <textarea id="txtImport" placeholder="categoria,it,ar,tr\nClasse,Ciao,مرحبا,Marḥaban"></textarea>
+      <div class="toolbar">
+        <button class="btn primary" value="ok">
+          <i class="fas fa-check"></i> Importa
+        </button>
+        <button class="btn ghost" value="cancel">
+          <i class="fas fa-times"></i> Annulla
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+  // ---- Enhanced Data with more examples ----
+  const FRASI = [
+    {c:'Classe', it:'Buongiorno prof!', ar:'صباح الخير أستاذ!', tr:'Ṣabāḥ al-khayr ustādh!'},
+    {c:'Classe', it:'Posso entrare?', ar:'هل يمكنني الدخول؟', tr:'Hal yumkinunī ad-dukhūl?'},
+    {c:'Classe', it:'Scusi, non ho capito.', ar:'معذرة، لم أفهم.', tr:'Maʿdhirah, lam afham.'},
+    {c:'Classe', it:'Può ripetere, per favore?', ar:'هل يمكن أن تكرر من فضلك؟', tr:'Hal yumkin an tukarrir min faḍlik?'},
+    {c:'Classe', it:'Come si dice... in italiano?', ar:'كيف نقول... بالإيطالية؟', tr:'Kayfa naqūl... bil-īṭāliyyah?'},
+    {c:'Classe', it:'Posso andare al bagno?', ar:'هل يمكنني الذهاب إلى الحمام؟', tr:'Hal yumkinunī adh-dhahāb ilā al-ḥammām?'},
+    
+    {c:'Bisogni', it:'Ho bisogno di aiuto.', ar:'أحتاج إلى مساعدة.', tr:'Aḥtāju ilā musāʿadah.'},
+    {c:'Bisogni', it:'Non sto bene.', ar:'لست على ما يرام.', tr:'Lastu ʿalā mā yurām.'},
+    {c:'Bisogni', it:'Ho fame.', ar:'أنا جائع/جائعة.', tr:'Anā jāʾiʿ/jāʾiʿah.'},
+    {c:'Bisogni', it:'Ho sete.', ar:'أنا عطشان/عطشانة.', tr:'Anā ʿaṭshān/ʿaṭshānah.'},
+    {c:'Bisogni', it:'Sono stanco/a.', ar:'أنا متعب/متعبة.', tr:'Anā mutʿab/mutʿabah.'},
+    
+    {c:'Scuola', it:'Ho dimenticato il quaderno.', ar:'نسيت الدفتر.', tr:'Nasītu ad-daftar.'},
+    {c:'Scuola', it:'Quando è il prossimo esame?', ar:'متى الامتحان القادم؟', tr:'Matā al-imtiḥān al-qādim?'},
+    {c:'Scuola', it:'Devo studiare per domani.', ar:'يجب أن أدرس لغدًا.', tr:'Yajibu an adrus li-ghadan.'},
+    {c:'Scuola', it:'Dove si trova la biblioteca?', ar:'أين تقع المكتبة؟', tr:'Ayna taqaʿu al-maktabah?'},
+    
+    {c:'Socialità', it:'Piacere di conoscerti!', ar:'تشرفت بلقائك!', tr:'Tasharraftu biliqāʾik!'},
+    {c:'Socialità', it:'Come ti chiami?', ar:'ما اسمك؟', tr:'Mā ismuk?'},
+    {c:'Socialità', it:'Da dove vieni?', ar:'من أين أنت؟', tr:'Min ayna ant?'},
+    {c:'Socialità', it:'Quanti anni hai?', ar:'كم عمرك؟', tr:'Kam ʿumruk?'},
+    {c:'Socialità', it:'Vuoi essere mio amico/a?', ar:'هل تريد أن تكون صديقي/صديقتي؟', tr:'Hal turīdu an takūna ṣadīqī/ṣadīqatī?'},
+    
+    {c:'Salute', it:'Non mi sento bene.', ar:'لست أشعر بأنني بخير.', tr:'Lastu ashʿuru bi-annanī bi-khayr.'},
+    {c:'Salute', it:'Mi fa male la testa.', ar:'رأسي يؤلمني.', tr:'Raʾsī yuʾlimunī.'},
+    {c:'Salute', it:'Ho mal di pancia.', ar:'أشعر بألم في بطني.', tr:'Ashʿuru bi-alam fī baṭnī.'},
+    
+    {c:'Sport', it:'Giochiamo a calcio dopo scuola?', ar:'هل نلعب كرة القدم بعد المدرسة؟', tr:'Hal nalʿab kurat al-qadam baʿda al-madrasa?'},
+    {c:'Sport', it:'Ti piace lo sport?', ar:'هل تحب الرياضة؟', tr:'Hal tuḥibbu ar-riyāḍah?'},
+    {c:'Sport', it:'Sei bravo a giocare!', ar:'أنت ماهر في اللعب!', tr:'Anta māhir fī al-laʿib!'},
+    
+    {c:'Tempo libero', it:'Cosa fai nel tempo libero?', ar:'ماذا تفعل في وقت فراغك؟', tr:'Mādhā tafʿalu fī waqt farāghik?'},
+    {c:'Tempo libero', it:'Mi piace leggere libri.', ar:'أحب قراءة الكتب.', tr:'Uḥibbu qirāʾat al-kutub.'},
+    {c:'Tempo libero', it:'Guardo spesso i film.', ar:'أشاهد الأفلام كثيرًا.', tr:'Ushāhidu al-aflām kathīran.'},
+    
+    {c:'Famiglia', it:'Ho una famiglia numerosa.', ar:'لدي عائلة كبيرة.', tr:'Ladayya ʿāʾilah kabīrah.'},
+    {c:'Famiglia', it:'Mia madre è insegnante.', ar:'أمي مدرّسة.', tr:'Ummī mudarrisah.'},
+    {c:'Famiglia', it:'Ho due fratelli.', ar:'لدي أخوان.', tr:'Ladayya akhawān.'}
+  ];
+
+  const VOC = { 
+    Scuola: [
+      {it:'libro', ar:'كتاب', tr:'kitāb'},
+      {it:'penna', ar:'قلم', tr:'qalam'},
+      {it:'quaderno', ar:'دفتر', tr:'daftar'},
+      {it:'compiti', ar:'واجبات', tr:'wājibāt'},
+      {it:'intervallo', ar:'استراحة', tr:'istirāḥah'},
+      {it:'lavagna', ar:'سبورة', tr:'sabbūrah'},
+      {it:'zaino', ar:'حقيبة ظهر', tr:'ḥaqībat ẓahr'},
+      {it:'matita', ar:'قلم رصاص', tr:'qalam raṣāṣ'},
+      {it:'gomma', ar:'ممحاة', tr:'mimḥāh'},
+      {it:'righello', ar:'مسطرة', tr:'mistarah'}
+    ], 
+    Cibo: [
+      {it:'pane', ar:'خبز', tr:'khubz'},
+      {it:'acqua', ar:'ماء', tr:'māʾ'},
+      {it:'pollo', ar:'دجاج', tr:'dajāj'},
+      {it:'riso', ar:'أرز', tr:'ʾurruz'},
+      {it:'mela', ar:'تفاح', tr:'tuffāḥ'},
+      {it:'pasta', ar:'معكرونة', tr:'maʿkarūnah'},
+      {it:'pizza', ar:'بيتزا', tr:'bītzā'},
+      {it:'gelato', ar:'جيلاتو', tr:'jīlātō'},
+      {it:'formaggio', ar:'جبن', tr:'jubn'},
+      {it:'olio', ar:'زيت', tr:'zayt'}
+    ], 
+    Città: [
+      {it:'stazione', ar:'محطة', tr:'maḥaṭṭah'},
+      {it:'biglietto', ar:'تذكرة', tr:'tathkirah'},
+      {it:'supermercato', ar:'سوبرماركت', tr:'sūbarmārkit'},
+      {it:'ospedale', ar:'مستشفى', tr:'mustashfā'},
+      {it:'farmacia', ar:'صيدلية', tr:'ṣaydaliyyah'},
+      {it:'banca', ar:'بنك', tr:'bank'},
+      {it:'ufficio postale', ar:'مكتب البريد', tr:'maktab al-barīd'},
+      {it:'piazza', ar:'ساحة', tr:'sāḥah'},
+      {it:'strada', ar:'شارع', tr:'shāriʿ'},
+      {it:'semaforo', ar:'إشارة مرور', tr:'ishārat murūr'}
+    ],
+    Casa: [
+      {it:'camera', ar:'غرفة', tr:'ghurfah'},
+      {it:'cucina', ar:'مطبخ', tr:'maṭbakh'},
+      {it:'bagno', ar:'حمام', tr:'ḥammām'},
+      {it:'salotto', ar:'صالة', tr:'ṣālah'},
+      {it:'letto', ar:'سرير', tr:'sarīr'},
+      {it:'tavolo', ar:'طاولة', tr:'ṭāwilah'},
+      {it:'sedia', ar:'كرسي', tr:'kursī'},
+      {it:'finestra', ar:'نافذة', tr:'nāfidhah'},
+      {it:'porta', ar:'باب', tr:'bāb'},
+      {it:'giardino', ar:'حديقة', tr:'ḥadīqah'}
+    ],
+    Colori: [
+      {it:'rosso', ar:'أحمر', tr:'aḥmar'},
+      {it:'blu', ar:'أزرق', tr:'azraq'},
+      {it:'giallo', ar:'أصفر', tr:'aṣfar'},
+      {it:'verde', ar:'أخضر', tr:'akhḍar'},
+      {it:'nero', ar:'أسود', tr:'aswad'},
+      {it:'bianco', ar:'أبيض', tr:'abyaḍ'},
+      {it:'arancione', ar:'برتقالي', tr:'burtuqālī'},
+      {it:'viola', ar:'بنفسجي', tr:'banafsajī'},
+      {it:'rosa', ar:'وردي', tr:'wardī'},
+      {it:'grigio', ar:'رمادي', tr:'ramādī'}
+    ]
+  };
+
+  const DIALOGHI = [
+    {tit:'In classe', it:'Ciao prof, possiamo correggere i compiti?', ar:'مرحبًا أستاذ، هل يمكننا تصحيح الواجب؟', tr:'Marḥaban ustādh, hal yumkinunā taṣḥīḥ al-wājib?'},
+    {tit:'All\'intervallo', it:'Andiamo al bar? Prendiamo un panino.', ar:'هل نذهب إلى البار؟ لنأخذ شطيرة.', tr:'Hal nadhhab ilā al-bār? Linaʾkhudh shaṭīrah.'},
+    {tit:'In mensa', it:'Cosa c\'è oggi per pranzo? Mi piacciono le lasagne.', ar:'ما هو طعام الغداء اليوم؟ أحب اللازانيا.', tr:'Mā huwa ṭaʿām al-ghadāʾ al-yawm? Uḥibbu al-lāzānyā.'},
+    {tit:'Dopo scuola', it:'Vieni con noi al parco? Giochiamo a calcio.', ar:'هل تأتي معنا إلى الحديقة؟ سنلعب كرة القدم.', tr:'Hal taʾtī maʿanā ilā al-ḥadīqah? Sa-nalʿab kurat al-qadam.'},
+    {tit:'In biblioteca', it:'Devo studiare per l\'esame. Mi aiuti con l\'italiano?', ar:'يجب أن أدرس للامتحان. هل تساعدني بالإيطالية؟', tr:'Yajibu an adrus lil-imtiḥān. Hal tusāʿidunī bil-īṭāliyyah?'},
+    {tit:'Al telefono', it:'Pronto? Sono Marco. Ci vediamo stasera?', ar:'ألو؟ أنا ماركو. هل نتقابل الليلة؟', tr:'Allō? Anā Mārkō. Hal nataqābal al-laylah?'}
+  ];
+
+  const FILM = [
+    {tit:'La vita è bella (1997)', url:'https://www.justwatch.com/it/film/la-vita-e-bella', note:'Dramma con lingua chiara; lessico quotidiano. Oscar per miglior film straniero.', level:'A2-B1'},
+    {tit:'Perfetti sconosciuti (2016)', url:'https://www.justwatch.com/it/film/perfect-strangers', note:'Dialoghi contemporanei e naturali. Situazioni di vita reale.', level:'B1-B2'},
+    {tit:'Benvenuti al Sud (2010)', url:'https://www.justwatch.com/it/film/welcome-to-the-south', note:'Commedia popolare; registro colloquiale. Stereotipi culturali italiani.', level:'B1'},
+    {tit:'Il Postino (1994)', url:'https://www.justwatch.com/it/film/il-postino', note:'Poesia e linguaggio semplice. Storia toccante con Massimo Troisi.', level:'A2-B1'},
+    {tit:'Coco Chanel (2008)', url:'#', note:'Biografico con sottotitoli. Linguaggio formale e informale.', level:'B1-B2'},
+    {tit:'I Cento Passi (2000)', url:'#', note:'Drama storico siciliano. Accenti regionali e linguaggio sociale.', level:'B2-C1'},
+    
+    // Serie TV aggiunte
+    {tit:'Un Medico in Famiglia (Serie TV)', url:'#', note:'Serie familiare con situazioni quotidiane. Linguaggio semplice e naturale.', level:'A2-B1'},
+    {tit:'Boris (Serie TV)', url:'#', note:'Commedia televisiva. Linguaggio contemporaneo e slang italiano.', level:'B2-C1'},
+    {tit:'Montalbano (Serie TV)', url:'#', note:'Gialli siciliani. Accento siciliano e linguaggio investigativo.', level:'B1-B2'},
+    {tit:'Gomorra - La Serie', url:'#', note:'Drama criminale napoletano. Linguaggio intenso, dialetto napoletano.', level:'C1-C2'},
+    {tit:'Skam Italia (Serie TV)', url:'#', note:'Drama per giovani adulti. Linguaggio contemporaneo dei ragazzi.', level:'B1-B2'},
+    {tit:'Baby (Serie TV Netflix)', url:'#', note:'Drama adolescenziale romano. Linguaggio giovanile e situazioni moderne.', level:'B1-B2'}
+  ];
+
+  // Enhanced JavaScript with better animations and interactions
+  
+  // ---- Accessibility: zoom/contrast ----
+  function setZoom(level){ 
+    document.body.classList.remove('zoom-110','zoom-125','zoom-150'); 
+    document.body.classList.add('zoom-'+level); 
+    showNotification('Zoom impostato al ' + level + '%', 'success');
+  }
+  
+  function toggleContrast(){ 
+    document.body.classList.toggle('high-contrast'); 
+    const isHigh = document.body.classList.contains('high-contrast');
+    showNotification('Contrasto ' + (isHigh ? 'alto attivato' : 'normale ripristinato'), 'success');
+  }
+
+  // ---- TABS with enhanced animations ----
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('section[role="tabpanel"]');
+  tabs.forEach(t => t.addEventListener('click', (e) => {
+    // Remove active state from all tabs
+    tabs.forEach(x => x.setAttribute('aria-selected','false'));
+    
+    // Add active state to clicked tab
+    t.setAttribute('aria-selected','true');
+    
+    // Hide all panels
+    panels.forEach(p => p.hidden = true);
+    
+    // Show target panel with fade-in animation
+    const targetPanel = document.getElementById(t.dataset.tab);
+    targetPanel.hidden = false;
+    targetPanel.classList.add('fade-in');
+    
+    // Scroll to top smoothly
+    targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  // ---- Enhanced notification system ----
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    `;
+    
+    const colors = {
+      success: 'var(--ok)',
+      warning: 'var(--warning)', 
+      error: 'var(--danger)',
+      info: 'var(--accent)'
+    };
+    
+    notification.style.background = colors[type] || colors.info;
+    notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'error' ? 'times-circle' : 'info-circle'}"></i> ${message}`;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+    
+    // Animate out and remove
+    setTimeout(() => {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => document.body.removeChild(notification), 300);
+    }, 3000);
+  }
+
+  // ---- FRASI with enhanced filtering ----
+  const tbodyFrasi = document.querySelector('#tblFrasi tbody');
+  const catFrasi = document.getElementById('catFrasi');
+
+  function renderFrasi(list) {
+    if(!tbodyFrasi) return;
+    tbodyFrasi.innerHTML = list.map((r,i) => `
+      <tr tabindex="0" data-i="${i}" onclick="selectRow(this)" style="cursor: pointer;">
+        <td><span class="status-badge" style="background: var(--chip); color: var(--text); border: 1px solid var(--border);">${r.c}</span></td>
+        <td>${r.it}</td>
+        <td class="ar">${r.ar}</td>
+        <td class="tr">${r.tr}</td>
+        <td>
+          <button class='btn ghost' onclick='addToFlashItem(${i},"frasi")' title="Aggiungi alle flashcard">
+            <i class="fas fa-plus"></i>
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function selectRow(row) {
+    // Remove selection from other rows
+    document.querySelectorAll('#tblFrasi tr').forEach(r => r.classList.remove('selected'));
+    
+    // Add selection to current row
+    row.classList.add('selected');
+    row.style.background = 'var(--panel-hover)';
+    
+    // Get the index and add to flashcards
+    const index = parseInt(row.dataset.i);
+    addToFlashItem(index, 'frasi');
+    
+    showNotification('Frase aggiunta alle flashcard!', 'success');
+  }
+
+  function filterFrasi() {
+    const q = (document.getElementById('qFrasi').value || '').toLowerCase();
+    const cat = catFrasi.value || '';
+    const filtered = FRASI.filter(x => 
+      (!cat || x.c === cat) && 
+      [x.c, x.it, x.ar, x.tr].join(' ').toLowerCase().includes(q)
+    );
+    renderFrasi(filtered);
+    
+    // Show results count
+    const count = filtered.length;
+    if (q || cat) {
+      showNotification(`Trovate ${count} frasi`, 'info');
+    }
+  }
+
+  function shuffleFrasi() {
+    FRASI.sort(() => .5 - Math.random());
+    filterFrasi();
+    showNotification('Frasi mescolate!', 'success');
+  }
+
+  function refreshCatFrasi() {
+    const cats = [...new Set(FRASI.map(x => x.c))];
+    catFrasi.innerHTML = [''].concat(cats).map(c => 
+      `<option value="${c}">${c || 'Tutte le categorie'}</option>`
+    ).join('');
+  }
+
+  // Event listeners
+  catFrasi.addEventListener('change', filterFrasi);
+  document.getElementById('qFrasi').addEventListener('input', filterFrasi);
+
+  // Initialize
+  refreshCatFrasi();
+  renderFrasi(FRASI);
+
+  // ---- VOCABOLARIO with enhanced UI ----
+  const tblVoc = document.querySelector('#tblVoc tbody');
+  const catVoc = document.getElementById('catVoc');
+
+  function refreshCatVoc() {
+    catVoc.innerHTML = Object.keys(VOC).map(k => `<option value="${k}">${k}</option>`).join('');
+  }
+
+  function renderVoc() {
+    const theme = catVoc.value || Object.keys(VOC)[0];
+    const q = (document.getElementById('qVoc').value || '').toLowerCase();
+    const items = (VOC[theme] || []).filter(v => 
+      [v.it, v.ar, v.tr].join(' ').toLowerCase().includes(q)
+    );
+    
+    tblVoc.innerHTML = items.map((v, i) => `
+      <tr onclick="selectVocRow(this, ${i}, '${theme}')" style="cursor: pointer;">
+        <td><span class="status-badge" style="background: var(--gradient-1); color: #0a1628; border: none;">${theme}</span></td>
+        <td>${v.it}</td>
+        <td class='ar'>${v.ar}</td>
+        <td class='tr'>${v.tr}</td>
+        <td>
+          <button class='btn ghost' onclick='addToFlashItem(${i},"voc")' title="Aggiungi alle flashcard">
+            <i class="fas fa-plus"></i>
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function selectVocRow(row, index, theme) {
+    document.querySelectorAll('#tblVoc tr').forEach(r => r.classList.remove('selected'));
+    row.classList.add('selected');
+    row.style.background = 'var(--panel-hover)';
+    
+    addToFlashItem(index, 'voc');
+    showNotification('Vocabolo aggiunto alle flashcard!', 'success');
+  }
+
+  refreshCatVoc();
+  catVoc.addEventListener('change', renderVoc);
+  document.getElementById('qVoc').addEventListener('input', renderVoc);
+  renderVoc();
+
+  // ---- DIALOGHI with enhanced presentation ----
+  const dlgBox = document.getElementById('dlgBox');
+  if(dlgBox) {
+    dlgBox.innerHTML = DIALOGHI.map((d, i) => `
+      <div class='card' style="transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h3><i class="fas fa-comment-dots"></i> ${d.tit}</h3>
+        <div style="background: var(--chip); padding: 15px; border-radius: 12px; margin: 15px 0;">
+          <p style="margin: 0 0 10px;"><strong><i class="fas fa-flag"></i> IT</strong> — ${d.it}</p>
+          <p style="margin: 0 0 10px; color: var(--text-dim);"><strong><i class="fas fa-flag"></i> AR</strong> — <span class='ar'>${d.ar}</span></p>
+          <p style="margin: 0; color: var(--tr);"><em><i class="fas fa-font"></i> ${d.tr}</em></p>
+        </div>
+        <div class='toolbar'>
+          <button class='btn primary' onclick='tts("it","${d.it.replace(/"/g,'\\"')}")'>
+            <i class="fas fa-volume-up"></i> Ascolta IT
+          </button>
+          <button class='btn secondary' onclick='tts("ar","${d.ar.replace(/"/g,'\\"')}")'>
+            <i class="fas fa-volume-up"></i> Ascolta AR
+          </button>
+          <button class='btn ghost' onclick='addDialogToFlash(${i})'>
+            <i class="fas fa-plus"></i> Aggiungi
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addDialogToFlash(index) {
+    const dialog = DIALOGHI[index];
+    pool.unshift({c: dialog.tit, it: dialog.it, ar: dialog.ar, tr: dialog.tr});
+    showNotification('Dialogo aggiunto alle flashcard!', 'success');
+  }
+
+  // ---- Enhanced FILM section ----
+  const filmGrid = document.getElementById('filmGrid');
+  if(filmGrid) {
+    filmGrid.innerHTML = FILM.map(f => `
+      <div class='card' style="transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+        <h4 style="margin: 0 0 10px; color: var(--accent);"><i class="fas fa-film"></i> ${f.tit}</h4>
+        <p style="color: var(--text-dim); line-height: 1.6; margin-bottom: 10px;">${f.note}</p>
+        <div style="margin-bottom: 15px;">
+          <span class="status-badge success">
+            <i class="fas fa-signal"></i> ${f.level}
+          </span>
+        </div>
+        <a class='btn ghost' target='_blank' href='${f.url}' style="width: 100%; justify-content: center;">
+          <i class="fas fa-external-link-alt"></i> Guarda ora
+        </a>
+      </div>
+    `).join('');
+  }
+
+  // ---- Enhanced FLASHCARDS ----
+  let pool = [...FRASI];
+  let idx = 0;
+
+  function addToFlashItem(i, type) {
+    if(type === 'frasi') {
+      pool.unshift(FRASI[i]);
+    } else {
+      const theme = catVoc.value || Object.keys(VOC)[0];
+      const vocab = (VOC[theme] || [])[i];
+      if(vocab) {
+        pool.unshift({
+          c: theme,
+          it: vocab.it,
+          ar: vocab.ar,
+          tr: vocab.tr
+        });
+      }
+    }
+    
+    showCard(0); // Show the newly added card
+    idx = 0;
+  }
+
+  function showCard(i) {
+    if(!pool.length) return;
+    const c = pool[i % pool.length];
+    
+    // Add flip animation
+    const flashBox = document.getElementById('flashBox');
+    flashBox.style.transform = 'rotateY(180deg)';
+    
+    setTimeout(() => {
+      document.getElementById('fc-it').textContent = c.it;
+      document.getElementById('fc-ar').textContent = c.ar;
+      document.getElementById('fc-tr').textContent = c.tr;
+      flashBox.style.transform = 'rotateY(0deg)';
+    }, 150);
+  }
+
+  function nextCard() {
+    idx = (idx + 1) % pool.length;
+    showCard(idx);
+  }
+
+  function ttsSel(lang) {
+    const IT = document.getElementById('fc-it').textContent;
+    const AR = document.getElementById('fc-ar').textContent;
+    tts(lang, lang === 'ar' ? AR : IT);
+  }
+
+  window.nextCard = nextCard;
+  window.addToFlashItem = addToFlashItem;
+  window.ttsSel = ttsSel;
+  showCard(idx);
+
+  function reloadFlash() {
+    const srcSel = document.getElementById('srcFlash');
+    const catSel = document.getElementById('catFlash');
+    
+    if(srcSel.value === 'frasi') {
+      const cats = [...new Set(FRASI.map(x => x.c))];
+      catSel.innerHTML = [''].concat(cats).map(c => `<option value="${c}">${c}</option>`).join('');
+      pool = FRASI.slice(); // Create a copy
+    } else {
+      const themes = Object.keys(VOC);
+      catSel.innerHTML = themes.map(k => `<option value="${k}">${k}</option>`).join('');
+      const theme = themes[0];
+      pool = (VOC[theme] || []).map(v => ({
+        c: theme,
+        it: v.it,
+        ar: v.ar,
+        tr: v.tr
+      }));
+    }
+    
+    idx = 0;
+    showCard(idx);
+    showNotification('Flashcard ricaricate!', 'success');
+  }
+
+  window.reloadFlash = reloadFlash;
+  reloadFlash();
+
+  // ---- Enhanced QUIZ ----
+  function startQuiz() {
+    const srcSel = document.getElementById('srcQuiz');
+    const lvlSel = document.getElementById('lvlQuiz');
+    const box = document.getElementById('quiz');
+    
+    let items = [];
+    
+    if(srcSel.value === 'frasi') {
+      items = FRASI.map(x => ({
+        q: `Traduci in arabo: "${x.it}"`,
+        a: [x.ar, '—', '—'],
+        ok: 0,
+        it: x.it,
+        ar: x.ar
+      }));
+    } else {
+      const theme = Object.keys(VOC)[0];
+      items = (VOC[theme] || []).map(v => ({
+        q: `Traduci in arabo: "${v.it}"`,
+        a: [v.ar, '—', '—'],
+        ok: 0,
+        it: v.it,
+        ar: v.ar
+      }));
+    }
+    
+    const questionCount = {
+      'A1': 5,
+      'A2': 8,
+      'B1': 10
+    };
+    
+    const n = questionCount[lvlSel.value] || 5;
+    
+    const pick = items.sort(() => .5 - Math.random()).slice(0, n).map(x => {
+      const others = items
+        .filter(o => o !== x)
+        .sort(() => .5 - Math.random())
+        .slice(0, 2)
+        .map(o => o.ar);
+      const opts = [...others, x.ar].sort(() => .5 - Math.random());
+      return {
+        q: x.q,
+        a: opts,
+        ok: opts.indexOf(x.ar)
+      };
+    });
+
+    box.innerHTML = pick.map((it, i) => {
+      const opts = it.a.map((opt, j) => `
+        <label style='display: block; margin: 8px 0; padding: 8px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;' onmouseover="this.style.background='var(--chip-hover)'" onmouseout="this.style.background='transparent'">
+          <input type='radio' name='q${i}' value='${j}' style="margin-right: 8px;"> 
+          <span class="ar">${opt}</span>
+        </label>
+      `).join('');
+      
+      return `
+        <div class='card' style="margin-bottom: 15px;">
+          <h4 style="color: var(--accent); margin-bottom: 15px;">
+            <i class="fas fa-question-circle"></i> ${i+1}. ${it.q}
+          </h4>
+          ${opts}
+        </div>
+      `;
+    }).join('') + `
+      <div class='toolbar' style="justify-content: center;">
+        <button class='btn primary' onclick='checkQuiz()' style="font-size: 1.1rem; padding: 12px 24px;">
+          <i class="fas fa-check-circle"></i> Controlla Risposte
+        </button>
+      </div>
+    `;
+    
+    box.dataset.key = JSON.stringify(pick);
+    showNotification(`Quiz da ${n} domande creato!`, 'success');
+  }
+
+  function checkQuiz() {
+    const box = document.getElementById('quiz');
+    const spec = JSON.parse(box.dataset.key || '[]');
+    let score = 0;
+    let results = [];
+    
+    spec.forEach((q, i) => {
+      const sel = document.querySelector(`input[name=q${i}]:checked`);
+      const isCorrect = sel && Number(sel.value) === q.ok;
+      if(isCorrect) score++;
+      results.push(isCorrect);
+    });
+    
+    // Color code the results
+    spec.forEach((q, i) => {
+      const labels = document.querySelectorAll(`input[name=q${i}]`).forEach((input, j) => {
+        const label = input.parentElement;
+        if(j === q.ok) {
+          label.style.background = 'rgba(45, 212, 191, 0.2)';
+          label.style.borderColor = 'var(--ok)';
+        } else if(input.checked && j !== q.ok) {
+          label.style.background = 'rgba(255, 107, 107, 0.2)';
+          label.style.borderColor = 'var(--danger)';
+        }
+      });
+    });
+    
+    const percentage = Math.round((score / spec.length) * 100);
+    let message = `Punteggio: ${score}/${spec.length} (${percentage}%)`;
+    let type = percentage >= 80 ? 'success' : percentage >= 60 ? 'warning' : 'error';
+    
+    showNotification(message, type);
+  }
+
+  window.startQuiz = startQuiz;
+  window.checkQuiz = checkQuiz;
+
+  // ---- Enhanced TTS with voice selection ----
+  let allVoices = [];
+  
+  function populateVoiceSelects() {
+    if(!('speechSynthesis' in window)) return;
+    
+    allVoices = speechSynthesis.getVoices();
+    const itSel = document.getElementById('selVoiceIT');
+    const arSel = document.getElementById('selVoiceAR');
+    
+    const itVoices = allVoices.filter(v => 
+      /^it([\-_]|$)/i.test(v.lang) || /Italian/i.test(v.name)
+    );
+    const arVoices = allVoices.filter(v => 
+      /^ar([\-_]|$)/i.test(v.lang) || /Arabic|Arabe|Arabisch/i.test(v.name)
+    );
+    
+    const opt = v => `<option value="${v.name}">${v.name} — ${v.lang}</option>`;
+    
+    itSel.innerHTML = itVoices.length ? 
+      itVoices.map(opt).join('') : 
+      '<option value="">(nessuna voce IT trovata)</option>';
+      
+    arSel.innerHTML = arVoices.length ? 
+      arVoices.map(opt).join('') : 
+      '<option value="">(nessuna voce AR trovata)</option>';
+    
+    if(itVoices.length && !itSel.value) itSel.value = itVoices[0].name;
+    if(arVoices.length && !arSel.value) arSel.value = arVoices[0].name;
+  }
+
+  populateVoiceSelects();
+  
+  if(typeof speechSynthesis !== 'undefined' && !window.__voicesWired) {
+    window.__voicesWired = true;
+    speechSynthesis.onvoiceschanged = () => {
+      try { populateVoiceSelects(); } catch(e) {}
+    };
+  }
+
+  function pickVoiceFor(lang) {
+    const itSel = document.getElementById('selVoiceIT');
+    const arSel = document.getElementById('selVoiceAR');
+    const prefer = (lang === 'ar') ? (arSel && arSel.value) : (itSel && itSel.value);
+    
+    let v = (prefer && allVoices.find(x => x.name === prefer)) || null;
+    
+    if(!v) {
+      const re = lang === 'ar' ? /^ar([\-_]|$)/i : /^it([\-_]|$)/i;
+      v = allVoices.find(x => re.test(x.lang)) || null;
+    }
+    
+    return v;
+  }
+
+  function tts(lang, text) {
+    try {
+      if(!text || !('speechSynthesis' in window)) {
+        showNotification('TTS non supportato', 'error');
+        return;
+      }
+      
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = (lang === 'ar') ? 'ar-SA' : 'it-IT';
+      u.rate = 0.9; // Slightly slower for learning
+      u.pitch = 1.0;
+      
+      const v = pickVoiceFor(lang);
+      if(v) u.voice = v;
+      
+      speechSynthesis.speak(u);
+    } catch(e) {
+      showNotification('Errore TTS', 'error');
+    }
+  }
+
+  function ttsInput(lang) {
+    const v = document.getElementById('sayText');
+    if(!v || !v.value.trim()) return;
+    tts(lang, v.value.trim());
+  }
+
+  function speakSel(lang) {
+    const sel = window.getSelection().toString();
+    if(!sel) {
+      showNotification('Seleziona del testo prima.', 'warning');
+      return;
+    }
+    tts(lang, sel);
+  }
+
+  function testVoices() {
+    tts('it', 'Ciao! Questa è la voce italiana.');
+    setTimeout(() => tts('ar', 'مرحبًا! جرّب الصوت العربي.'), 1500);
+    showNotification('Test delle voci in corso...', 'info');
+  }
+
+  window.tts = tts;
+  window.ttsInput = ttsInput;
+  window.speakSel = speakSel;
+  window.testVoices = testVoices;
+
+  // ---- Enhanced SCRITTURA: alfabeto/accenti/dettato ----
+  const ALPHABET = [
+    ["A","a","amico","a-MEE-ko"],
+    ["B","bi","banco","BAN-ko"],
+    ["C","ci","ciao / casa","CHAO / KA-sa"],
+    ["D","di","dado","DA-do"],
+    ["E","e","errore","er-RO-re"],
+    ["F","effe","festa","FES-ta"],
+    ["G","gi","gioco / gatto","JO-ko / GAT-to"],
+    ["H","acca","ho","(muta)"],
+    ["I","i","isola","I-so-la"],
+    ["L","elle","libro","LEE-bro"],
+    ["M","emme","mano","MA-no"],
+    ["N","enne","nave","NA-ve"],
+    ["O","o","ora","O-ra"],
+    ["P","pi","pane","PA-ne"],
+    ["Q","qu","quadro","KWA-dro"],
+    ["R","erre","Roma","RO-ma"],
+    ["S","esse","sole","SO-le"],
+    ["T","ti","tavolo","TA-vo-lo"],
+    ["U","u","uva","U-va"],
+    ["V","vu","vento","VEN-to"],
+    ["Z","zeta","zaino","DZAI-no"],
+    ["J","i lunga","jeans","JEANS (prestito)"],
+    ["K","cappa","kiwi","KEE-wee (prestito)"],
+    ["W","doppia vu","whisky","WHIS-kee (prestito)"],
+    ["X","ics","xilofono","ksilo-FO-no (prestito)"],
+    ["Y","ipsilon","yacht","YACHT (prestito)"]
+  ];
+
+  const tbodyAlpha = document.getElementById('tblAlpha');
+  if(tbodyAlpha) {
+    tbodyAlpha.innerHTML = ALPHABET.map(r => `
+      <tr tabindex='0' onclick="tts('it','${r[1]}')" style="cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--panel-hover)'" onmouseout="this.style.background='transparent'">
+        <td style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">${r[0]}</td>
+        <td style="font-weight: 600;">${r[1]}</td>
+        <td>${r[2]}</td>
+        <td style="color: var(--tr); font-style: italic;">${r[3]}</td>
+      </tr>
+    `).join('');
+  }
+
+  const accs = ['à','è','é','ì','ò','ù'];
+  const accBtns = document.getElementById('accBtns');
+  if(accBtns) {
+    accBtns.innerHTML = accs.map(a => `
+      <button class='btn ghost' onclick="insertAcc('${a}')" style="min-width: 40px;">${a}</button>
+    `).join(' ');
+  }
+
+  function insertAcc(ch) {
+    const el = document.getElementById('typePractice');
+    if(!el) return;
+    const s = el.selectionStart || el.value.length;
+    el.value = el.value.slice(0, s) + ch + el.value.slice(s);
+    el.focus();
+    el.selectionEnd = s + 1;
+  }
+
+  function clearTypePractice() {
+    const el = document.getElementById('typePractice');
+    if(!el) return;
+    el.value = '';
+    el.focus();
+  }
+
+  window.insertAcc = insertAcc;
+  window.clearTypePractice = clearTypePractice;
+
+  // Enhanced dictation with more words
+  const DETTATI = [
+    'ciao', 'scuola', 'famiglia', 'bagno', 'spaghetti', 'giorno', 'ragazzo', 'buongiorno', 
+    'biblioteca', 'italiano', 'studiare', 'amicizia', 'felicità', 'difficile', 'importante',
+    'università', 'professore', 'lezione', 'compagno', 'quaderno', 'penna', 'matita',
+    'computer', 'telefono', 'musica', 'cinema', 'pizza', 'gelato', 'cappuccino'
+  ];
+  let dettIdx = 0;
+
+  function playDettato() {
+    const word = DETTATI[dettIdx % DETTATI.length];
+    tts('it', word);
+    showNotification(`Ascolta e scrivi: "${word}"`, 'info');
+  }
+
+  function nextDettato() {
+    dettIdx = (dettIdx + 1) % DETTATI.length;
+    const i = document.getElementById('inpDettato');
+    const o = document.getElementById('esitoDettato');
+    if(i) i.value = '';
+    if(o) o.textContent = '';
+  }
+
+  function normalize(s) {
+    return (s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  }
+
+  function checkDettato() {
+    const v = normalize((document.getElementById('inpDettato') || {}).value);
+    const ok = normalize(DETTATI[dettIdx % DETTATI.length]);
+    const out = document.getElementById('esitoDettato');
+    
+    if(out) {
+      const isCorrect = v === ok;
+      out.innerHTML = isCorrect ? 
+        `<span style="color: var(--ok);"><i class="fas fa-check-circle"></i> Corretto!</span>` :
+        `<span style="color: var(--danger);"><i class="fas fa-times-circle"></i> Quasi! Atteso: "<strong>${ok}</strong>"</span>`;
+      
+      showNotification(isCorrect ? 'Corretto!' : 'Riprova!', isCorrect ? 'success' : 'warning');
+    }
+  }
+
+  window.playDettato = playDettato;
+  window.nextDettato = nextDettato;
+  window.checkDettato = checkDettato;
+
+  // ---- Enhanced Confronto suoni IT ↔ AR ----
+  const SUONI = [
+    {s:'P', es:'pane', pres:'❌', nota:'Manca in arabo → spesso diventa B / غير موجودة بالعربية، غالبًا تُنطق ب', it:'pane', approx:'bane'},
+    {s:'V', es:'vino', pres:'❌', nota:'Manca → spesso diventa F / غير موجودة، غالبًا تُنطق ف', it:'vino', approx:'fino'},
+    {s:'CH [k]', es:'chiesa', pres:'✓', nota:'Suono [k] esiste (ك) / موجودة (ك)', it:'chiesa', approx:'kiesa'},
+    {s:'G dolce [ʤ]', es:'gelato', pres:'✓/❓', nota:'In Egitto spesso G dura → serve [ʤ] / في مصر تُنطق ج صلبة، الهدف [ʤ]', it:'gelato', approx:'jelato'},
+    {s:'GN [ɲ]', es:'bagno', pres:'❌', nota:'Approssimato con NI / تُستبدل غالبًا بـ ني', it:'bagno', approx:'banio'},
+    {s:'GLI [ʎ]', es:'famiglia', pres:'❌', nota:'Approssimato con LI / تُستبدل غالبًا بـ لي', it:'famiglia', approx:'familia'},
+    {s:'R vibrante', es:'Roma', pres:'✓ diverso', nota:'In IT vibrante, in arabo battuta / في الإيطالية مهتزة، بالعربية نقرة واحدة', it:'Roma', approx:''},
+    {s:'Z [ts]/[dz]', es:'pizza', pres:'❌', nota:'Reso come S o DZ / تُنطق غالبًا س أو دز', it:'pizza', approx:'pissa'},
+    {s:'E/O chiuse', es:'bene / rosa', pres:'❌', nota:'In arabo vocali sempre aperte / في العربية تُنطق الحركات دائمًا مفتوحة', it:'bene', approx:''},
+    {s:'Doppie', es:'gonna', pres:'❌❗', nota:'Molto importante! In arabo non esistono / مهم جداً! غير موجودة بالعربية', it:'gonna', approx:'gona'},
+    {s:'SC [ʃ]', es:'pesce', pres:'✓', nota:'Simile al ش arabo / مشابه للـ ش العربية', it:'pesce', approx:''},
+    {s:'TS', es:'pizza', pres:'❌', nota:'Combinazione difficile / تركيبة صعبة', it:'pizza', approx:'pisa'}
+  ];
+
+  const tblSuoni = document.querySelector('#tblSuoni tbody');
+  if(tblSuoni) {
+    tblSuoni.innerHTML = SUONI.map(r => {
+      const btnCorr = `<button class='btn ghost' onclick="tts('it','${r.it}')" title="Ascolta pronuncia corretta">
+        <i class="fas fa-play"></i> IT
+      </button>`;
+      const btnAppr = r.approx ? `<button class='btn ghost' onclick="tts('it','${r.approx}')" title="Ascolta approssimazione comune">
+        <i class="fas fa-volume-down"></i> ≈
+      </button>` : '';
+      
+      return `
+        <tr style="transition: all 0.2s;" onmouseover="this.style.background='var(--panel-hover)'" onmouseout="this.style.background='transparent'">
+          <td><strong style="color: var(--accent);">${r.s}</strong></td>
+          <td><em>${r.es}</em></td>
+          <td style="font-size: 1.2rem;">${r.pres}</td>
+          <td style="color: var(--text-dim); font-size: 0.9rem;">${r.nota}</td>
+          <td>${btnCorr} ${btnAppr}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ---- Enhanced VOCE: speech recognition ----
+  let rec;
+  
+  function recStart() {
+    try {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR) {
+        showNotification('Riconoscimento vocale non supportato in questo browser', 'error');
+        return;
+      }
+      
+      rec = new SR();
+      const lr = document.getElementById('langRec');
+      rec.lang = lr ? lr.value : 'it-IT';
+      rec.interimResults = true;
+      rec.continuous = true;
+      
+      rec.onstart = () => {
+        showNotification('🎤 Registrazione in corso...', 'info');
+      };
+      
+      rec.onresult = (e) => {
+        let transcript = '';
+        for(let i = 0; i < e.results.length; i++) {
+          transcript += e.results[i][0].transcript + (e.results[i].isFinal ? '\n' : '');
+        }
+        const ro = document.getElementById('recOut');
+        if(ro) ro.value = transcript;
+      };
+      
+      rec.onerror = (e) => {
+        showNotification('Errore microfono: ' + e.error, 'error');
+      };
+      
+      rec.onend = () => {
+        showNotification('Registrazione terminata', 'success');
+      };
+      
+      rec.start();
+    } catch(e) {
+      showNotification('Errore avvio microfono', 'error');
+    }
+  }
+
+  function recStop() {
+    try {
+      if(rec) {
+        rec.stop();
+        rec = null;
+      }
+    } catch(e) {}
+  }
+
+  function copyText(id) {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.select();
+    document.execCommand('copy');
+    showNotification('Testo copiato!', 'success');
+  }
+
+  window.recStart = recStart;
+  window.recStop = recStop;
+  window.copyText = copyText;
+
+  // ---- Enhanced IMPORT/EXPORT ----
+  function openImport(kind) {
+    const dialog = document.getElementById('dlgImport');
+    dialog.querySelector('#dlgTitle').innerHTML = `<i class="fas fa-upload"></i> Importa ${kind === 'frasi' ? 'FRASI' : 'VOCABOLARIO'}`;
+    dialog.querySelector('#fmt').textContent = (kind === 'frasi' ? 'categoria,it,ar,tr' : 'tema,it,ar,tr');
+    dialog.returnValue = '';
+    dialog.showModal();
+    
+    dialog.onclose = () => {
+      if(dialog.returnValue === 'ok') {
+        const raw = document.getElementById('txtImport').value.trim();
+        if(!raw) return;
+        parseImport(kind, raw);
+        document.getElementById('txtImport').value = '';
+      }
+    };
+  }
+
+  function parseImport(kind, raw) {
+    const rows = raw.split(/\r?\n/).map(l => l.split(/[\t,;]/));
+    let importedCount = 0;
+    
+    if(kind === 'frasi') {
+      rows.forEach(c => {
+        if(c.length >= 4) {
+          FRASI.push({
+            c: c[0].trim(),
+            it: c[1].trim(),
+            ar: c[2].trim(),
+            tr: c[3].trim()
+          });
+          importedCount++;
+        }
+      });
+      refreshCatFrasi();
+      filterFrasi();
+      reloadFlash();
+    } else {
+      rows.forEach(c => {
+        if(c.length >= 4) {
+          const tema = c[0].trim();
+          if(!VOC[tema]) VOC[tema] = [];
+          VOC[tema].push({
+            it: c[1].trim(),
+            ar: c[2].trim(),
+            tr: c[3].trim()
+          });
+          importedCount++;
+        }
+      });
+      refreshCatVoc();
+      renderVoc();
+      reloadFlash();
+    }
+    
+    showNotification(`${importedCount} elementi importati con successo!`, 'success');
+  }
+
+  function downloadTemplate() {
+    const csv = `categoria,it,ar,tr
+Classe,Ciao,مرحبا,Marḥaban
+Bisogni,Non ho capito.,لم أفهم.,Lam afham.
+Socialità,Come stai?,كيف حالك؟,Kayfa ḥāluk?`;
+    
+    const blob = new Blob([csv], {type: 'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'template_frasi_italiano_arabo.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    showNotification('Template scaricato!', 'success');
+  }
+
+  function importFile() {
+    const fi = document.getElementById('fileImport');
+    if(!fi || !fi.files || !fi.files[0]) {
+      showNotification('Seleziona un file prima!', 'warning');
+      return;
+    }
+    
+    const f = fi.files[0];
+    const reader = new FileReader();
+    
+    reader.onload = () => {
+      const txt = reader.result;
+      if(/^(?:[^\n]*,){3}/.test(txt)) {
+        parseImport('frasi', txt);
+      } else {
+        parseImport('voc', txt);
+      }
+    };
+    
+    reader.onerror = () => {
+      showNotification('Errore nella lettura del file', 'error');
+    };
+    
+    reader.readAsText(f, 'utf-8');
+  }
+
+  function exportCSV(what) {
+    let rows = [];
+    let filename = '';
+    
+    if(what === 'frasi') {
+      rows = [['categoria','it','ar','tr'], ...FRASI.map(x => [x.c, x.it, x.ar, x.tr])];
+      filename = 'frasi_italiano_arabo.csv';
+    } else {
+      rows = [['tema','it','ar','tr']];
+      Object.keys(VOC).forEach(k => {
+        (VOC[k] || []).forEach(v => rows.push([k, v.it, v.ar, v.tr]));
+      });
+      filename = 'vocabolario_italiano_arabo.csv';
+    }
+    
+    const csv = rows.map(r => 
+      r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')
+    ).join('\n');
+    
+    const blob = new Blob([csv], {type: 'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    showNotification(`File ${filename} scaricato!`, 'success');
+  }
+
+  window.openImport = openImport;
+  window.downloadTemplate = downloadTemplate;
+  window.importFile = importFile;
+  window.exportCSV = exportCSV;
+
+  // ---- Enhanced Ripristino ----
+  function resetApp() {
+    try {
+      if(window.speechSynthesis) {
+        speechSynthesis.cancel();
+      }
+    } catch(e) {}
+    
+    try {
+      recStop();
+    } catch(e) {}
+    
+    try {
+      const d = document.getElementById('dlgImport');
+      if(d && typeof d.close === 'function') {
+        d.close();
+      }
+    } catch(e) {}
+    
+    try {
+      document.body.classList.remove('zoom-110','zoom-125','zoom-150','high-contrast');
+    } catch(e) {}
+    
+    try {
+      // Re-render principali
+      refreshCatFrasi();
+      renderFrasi(FRASI);
+      renderVoc();
+      reloadFlash();
+      
+      // Reset form fields
+      document.getElementById('qFrasi').value = '';
+      document.getElementById('qVoc').value = '';
+      document.getElementById('sayText').value = '';
+      document.getElementById('typePractice').value = '';
+      document.getElementById('inpDettato').value = '';
+      document.getElementById('recOut').value = '';
+      
+      // Reset quiz
+      document.getElementById('quiz').innerHTML = '';
+      
+    } catch(e) {}
+    
+    showNotification('Interfaccia ripristinata completamente!', 'success');
+  }
+
+  window.resetApp = resetApp;
+
+  // ---- Loading animation for better UX ----
+  function showLoading(element) {
+    if(element) {
+      element.innerHTML = '<div class="spinner" style="margin: 20px auto;"></div>';
+    }
+  }
+
+  // ---- Initialize enhanced features ----
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth scrolling to all internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      // Ctrl/Cmd + Enter to start quiz
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const activeTab = document.querySelector('.tab[aria-selected="true"]');
+        if(activeTab && activeTab.dataset.tab === 'esercizi') {
+          startQuiz();
+        }
+      }
+      
+      // Space to play TTS for selected text
+      if(e.code === 'Space' && e.shiftKey) {
+        e.preventDefault();
+        const selection = window.getSelection().toString();
+        if(selection) {
+          // Detect language based on script
+          const isArabic = /[\u0600-\u06FF]/.test(selection);
+          tts(isArabic ? 'ar' : 'it', selection);
+        }
+      }
+    });
+    
+    // Add visual feedback for loading states
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => this.style.transform = '', 150);
+      });
+    });
+    
+    showNotification('App italiana ↔ araba caricata con successo!', 'success');
+  });
+
+  // ---- Performance monitoring ----
+  if('performance' in window) {
+    window.addEventListener('load', function() {
+      const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+      console.log(`App caricata in ${loadTime}ms`);
+    });
+  }
+
+</script>
+</body>
+</html>
